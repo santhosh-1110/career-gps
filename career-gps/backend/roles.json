@@ -1,0 +1,54 @@
+{
+    "AI Engineer": {
+        "skills": ["python", "machine learning", "deep learning", "data analysis", "tensorflow", "pytorch", "nlp"],
+        "projects": ["chatbot", "image classifier", "recommendation system", "text summarizer"]
+    },
+    "Data Scientist": {
+        "skills": ["python", "statistics", "data visualization", "pandas", "numpy", "scikit-learn", "sql"],
+        "projects": ["predictive model", "data dashboard", "customer segmentation", "time series forecasting"]
+    },
+    "Frontend Developer": {
+        "skills": ["html", "css", "javascript", "react", "bootstrap", "tailwind", "responsive design"],
+        "projects": ["portfolio site", "todo app", "e-commerce UI", "blog platform"]
+    },
+    "Backend Developer": {
+        "skills": ["python", "node.js", "express.js", "mongodb", "sql", "api design", "restful services"],
+        "projects": ["rest api", "authentication system", "blog backend", "e-commerce backend"]
+    },
+    "Full Stack Developer": {
+        "skills": ["html", "css", "javascript", "react", "node.js", "express.js", "mongodb", "sql"],
+        "projects": ["fullstack blog", "e-commerce app", "social media app"]
+    },
+    "Mobile App Developer": {
+        "skills": ["flutter", "dart", "react native", "android studio", "firebase", "ui/ux design"],
+        "projects": ["chat app", "todo app", "fitness tracker", "food delivery app"]
+    },
+    "Cloud Engineer": {
+        "skills": ["aws", "azure", "gcp", "docker", "kubernetes", "terraform", "ci/cd"],
+        "projects": ["deploy website", "serverless function", "ci/cd pipeline", "dockerized app"]
+    },
+    "Cybersecurity Analyst": {
+        "skills": ["network security", "ethical hacking", "penetration testing", "python", "wireshark", "firewalls"],
+        "projects": ["vulnerability scan", "network monitoring", "security audit", "capture the flag challenge"]
+    },
+    "DevOps Engineer": {
+        "skills": ["docker", "kubernetes", "jenkins", "git", "ansible", "ci/cd", "monitoring"],
+        "projects": ["deployment pipeline", "monitoring setup", "containerized app", "automation scripts"]
+    },
+    "UI/UX Designer": {
+        "skills": ["figma", "adobe xd", "sketch", "prototyping", "wireframing", "user research", "responsive design"],
+        "projects": ["app prototype", "website redesign", "mobile UI kit", "branding project"]
+    },
+    "AI Researcher": {
+        "skills": ["python", "machine learning", "deep learning", "nlp", "reinforcement learning", "mathematics", "pytorch"],
+        "projects": ["research paper", "ai model optimization", "novel dataset creation", "algorithm improvement"]
+    },
+    "Data Engineer": {
+        "skills": ["sql", "python", "pyspark", "airflow", "etl", "data pipelines", "aws s3"],
+        "projects": ["etl pipeline", "data warehouse setup", "real-time data processing", "analytics platform"]
+    },
+    "Blockchain Developer": {
+        "skills": ["solidity", "ethereum", "smart contracts", "web3.js", "truffle", "dapp development", "cryptography"],
+        "projects": ["token contract", "decentralized voting app", "crypto wallet", "supply chain dapp"]
+    }
+}

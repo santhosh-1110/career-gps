@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Career GPS</title>
+</head>
+<body>
+
+<h2>Career GPS™</h2>
+
+<select id="role">
+  <option>AI Engineer</option>
+  <option>Data Analyst</option>
+</select><br><br>
+
+Skills (comma separated):<br>
+<input id="skills"><br><br>
+
+Projects done:<br>
+<input id="projects"><br><br>
+
+Months available:<br>
+<input id="months" type="number"><br><br>
+
+<button onclick="analyze()">Analyze</button>
+
+<pre id="output"></pre>
+
+<script>
+function analyze() {
+  fetch("http://127.0.0.1:8000/analyze", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      role: role.value,
+      skills: skills.value,
+      projects: projects.value,
+      months: Number(months.value)
+    })
+  })
+  .then(res => res.json())
+  .then(data => output.innerText = JSON.stringify(data, null, 2));
+}
+</script>
+
+</body>
+</html>

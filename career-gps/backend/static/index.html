@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career GPS™ AI Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous"/>
+<style>
+body { font-family: 'Roboto', sans-serif; margin:0; padding:0; background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); display:flex; justify-content:center; align-items:center; height:100vh;}
+.chat-card { background:#1a1a1a; width:100%; max-width:450px; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden;}
+.chat-header { background:#00eaff; color:#111; padding:15px; font-weight:700; text-align:center;}
+.chat-body { flex:1; padding:10px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; height:400px;}
+.chat-input { display:flex; padding:10px; background:#111;}
+.chat-input input { flex:1; padding:10px; border:none; border-radius:8px; outline:none; }
+.chat-input button { padding:10px 15px; margin-left:5px; border:none; border-radius:8px; background:#00eaff; cursor:pointer; color:#111; font-weight:700; transition:0.3s;}
+.chat-input button:hover { filter:brightness(1.2);}
+.message { padding:10px 15px; border-radius:12px; max-width:80%; word-wrap:break-word; display:flex; align-items:flex-start; gap:10px; }
+.user { background:#ffaa00; align-self:flex-end; color:#111;}
+.bot { background:#00eaff; align-self:flex-start; color:#111;}
+.bot .avatar { width:28px; height:28px; border-radius:50%; background:#111; display:flex; justify-content:center; align-items:center; font-size:14px; color:#00eaff; flex-shrink:0; }
+.role-inputs { display:flex; flex-direction:column; padding:10px; gap:10px; background:#111;}
+.role-inputs select, .role-inputs input { padding:8px; border-radius:8px; border:none; outline:none; background:#1c1c1c; color:#fff;}
+.quick-buttons { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+.quick-buttons button { flex:1; padding:8px; border:none; border-radius:8px; background:#ffaa00; color:#111; font-weight:700; cursor:pointer; transition:0.3s;}
+.quick-buttons button:hover { filter:brightness(1.1);}
+.typing-dots { display:inline-block; width:20px; text-align:left; }
+.typing-dots span { display:inline-block; animation: blink 1s infinite; }
+.typing-dots span:nth-child(2) { animation-delay:0.2s; }
+.typing-dots span:nth-child(3) { animation-delay:0.4s; }
+@keyframes blink { 0%, 20%, 100% { opacity:0; } 10% { opacity:1; } }
+</style>
+</head>
+<body>
+
+<div class="chat-card">
+  <div class="chat-header">Career Mentor 🤖</div>
+  
+  <div class="role-inputs">
+    <select id="role">
+      <option disabled selected hidden>Select Role</option>
+      <option>AI Engineer</option>
+      <option>Data Scientist</option>
+      <option>Frontend Developer</option>
+      <option>Backend Developer</option>
+      <option>ML Engineer</option>
+      <option>Fullstack Developer</option>
+    </select>
+    <input type="text" id="skills" placeholder="Skills (comma separated)" value="python, ml">
+    <input type="text" id="projects" placeholder="Projects Done" value="chatbot">
+    <input type="number" id="months" placeholder="Months Available" value="3">
+  </div>
+
+  <div class="quick-buttons">
+    <button onclick="quickAsk('Show my career score')">Career Score</button>
+    <button onclick="quickAsk('List missing skills')">Missing Skills</button>
+    <button onclick="quickAsk('Suggest projects to do')">Suggested Projects</button>
+  </div>
+
+  <div class="chat-body" id="chat-body"></div>
+
+  <div class="chat-input">
+    <input type="text" id="user-msg" placeholder="Ask me anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+async function sendMessage() {
+  const role = document.getElementById('role').value;
+  const skills = document.getElementById('skills').value;
+  const projects = document.getElementById('projects').value;
+  const months = parseInt(document.getElementById('months').value);
+  const message = document.getElementById('user-msg').value.trim();
+  if(!message || !role) return;
+
+  appendMessage(message, 'user');
+  document.getElementById('user-msg').value='';
+  await getBotReply(role, skills, projects, months, message);
+}
+
+function quickAsk(msg){
+  document.getElementById('user-msg').value = msg;
+  sendMessage();
+}
+
+function appendMessage(text, sender){
+  const chatBody = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = 'message ' + sender;
+  if(sender==='bot'){
+    div.innerHTML = `<div class="avatar">🤖</div><div class="text">${text}</div>`;
+  } else {
+    div.textContent = text;
+  }
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+async function getBotReply(role, skills, projects, months, message){
+  const chatBody = document.getElementById('chat-body');
+
+  const botDiv = document.createElement('div');
+  botDiv.className='message bot';
+  botDiv.innerHTML = `<div class="avatar">🤖</div><div class="text"><span class="typing-dots"><span>.</span><span>.</span><span>.</span></span></div>`;
+  chatBody.appendChild(botDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  try {
+    const response = await fetch('/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({role, skills, projects, months, message})
+    });
+    const data = await response.json();
+
+    // Replace typing dots with animated text
+    const textDiv = botDiv.querySelector('.text');
+    textDiv.textContent=''; 
+    let i=0;
+    const text = data.reply;
+    function typeLetter(){
+      if(i<text.length){
+        textDiv.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeLetter, 25);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      } else {
+        // After message, create dynamic suggestion buttons if missing skills/projects mentioned
+        createDynamicButtons(text);
+      }
+    }
+    typeLetter();
+
+  } catch(e){
+    botDiv.querySelector('.text').textContent = '⚠️ Unable to connect to backend.';
+  }
+}
+
+// Dynamic buttons based on response
+function createDynamicButtons(text){
+  const chatBody = document.getElementById('chat-body');
+  if(text.includes('missing skills') || text.includes('Suggested projects')){
+    const container = document.createElement('div');
+    container.className='quick-buttons';
+    const lines = text.split(/,|\n/).filter(l=>l.trim().length>0);
+    lines.forEach(item=>{
+      const btn = document.createElement('button');
+      btn.textContent = item.trim();
+      btn.onclick=()=>quickAsk(`Tell me about ${item.trim()}`);
+      container.appendChild(btn);
+    });
+    chatBody.appendChild(container);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+}
+</script>
+
+</body>
+</html>
